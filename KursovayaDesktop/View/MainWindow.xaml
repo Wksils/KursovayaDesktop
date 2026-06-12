@@ -1,0 +1,121 @@
+﻿<Window x:Class="KursovayaDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KursovayaDesktop" xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowState = "Maximized">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="13*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Background="#FFDADADA">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="10*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel LastChildFill="False" Width="110" Grid.Column="0">
+                <Image Source="/Resources/logo.png" Width="30" Height="30"/>
+                <TextBlock Text="Formycon" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="14" Foreground="#FF4B7D3E" FontWeight="Bold"/>
+            </DockPanel>
+            <TextBox Grid.Column="1" Width="350" Height="25" Text="Search..." Foreground="Gray" VerticalContentAlignment="Center" Padding="5, 0"/>
+            <Button Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+        Background="Transparent" BorderThickness="0"
+        Click="ProfileButton_Click">
+                <Button.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Мой профиль"/>
+                        <MenuItem Header="Сменить пароль"/>
+                        <Separator />
+                        <MenuItem Header="Выход" Foreground="#FF7D1313" Command="{Binding LogoutCommand}"></MenuItem>
+                    </ContextMenu>
+                </Button.ContextMenu>
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter/>
+                    </ControlTemplate>
+                </Button.Template>
+                <DockPanel Width="190" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentUser.FullName}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding CurrentUser.Role}"/>
+                    </StackPanel>
+                    <Image Source="/Resources/testIcon.png" DockPanel.Dock="Right" Width="30" Height="25"/>
+                </DockPanel>
+            </Button>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="165*"/>
+                <ColumnDefinition Width="511*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Background="#FFE4E4E4">
+                <Grid  Width="165" Height="20"/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Главная" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction
+                                    Command="{Binding HomePageCommand}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBlock>
+
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Продукция" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction
+                                    Command="{Binding ProductionPageCommand}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBlock>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Рецептуры" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Техкарты" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Заказы" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Партии" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Экструдер" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="События" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+                <Separator/>
+                <DockPanel Width="165" Height="20" Margin="0, 5">
+                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <TextBlock Text="Отчеты" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                </DockPanel>
+            </StackPanel>
+            <Frame Grid.Column="1" Content="{Binding SelectedPage}" NavigationUIVisibility="Hidden"/>
+        </Grid>
+    </Grid>
+</Window>

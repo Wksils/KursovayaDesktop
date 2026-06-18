@@ -8,7 +8,7 @@ namespace KursovayaDesktop.Models
 {
     public class Recipe
     {
-        public int RecipeId { get; set; }
+        public int? RecipeId { get; set; }
 
         public int ProductId { get; set; }
 

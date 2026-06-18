@@ -17,7 +17,7 @@ namespace KursovayaDesktop.Services
 
         public ProductService()
         {
-            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + RegisterUser.access_token);
+             client.DefaultRequestHeaders.Add("Authorization", "Bearer " + RegisterUser.access_token);
         }
         public async Task AddProduct(Product product)
         {
@@ -54,6 +54,13 @@ namespace KursovayaDesktop.Services
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+        public async Task<Product> GetProduct(int id)
+        {
+            //client.DefaultRequestHeaders.Add("Authorization", "Bearer " + RegisterUser.access_token);
+            var product = await client.GetFromJsonAsync<Product>("http://localhost:5043/api/Product/" + id);
+            if (product != null) return product;
+            return null!;
         }
     }
 }

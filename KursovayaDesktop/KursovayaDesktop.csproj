@@ -9,8 +9,20 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Resources\content_paste.png" />
+    <None Remove="Resources\edit.png" />
+    <None Remove="Resources\extruder.png" />
+    <None Remove="Resources\file_blank_fill.png" />
+    <None Remove="Resources\filter.png" />
+    <None Remove="Resources\home_fill.png" />
+    <None Remove="Resources\ic_account_balance_wallet_48px.png" />
+    <None Remove="Resources\ic_local_shipping_48px.png" />
+    <None Remove="Resources\ic_query_builder_48px.png" />
+    <None Remove="Resources\library_books.png" />
     <None Remove="Resources\logo.png" />
+    <None Remove="Resources\tag.png" />
     <None Remove="Resources\testIcon.png" />
+    <None Remove="Resources\Vector-1.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,8 +33,20 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\content_paste.png" />
+    <Resource Include="Resources\edit.png" />
+    <Resource Include="Resources\extruder.png" />
+    <Resource Include="Resources\file_blank_fill.png" />
+    <Resource Include="Resources\filter.png" />
+    <Resource Include="Resources\home_fill.png" />
+    <Resource Include="Resources\ic_account_balance_wallet_48px.png" />
+    <Resource Include="Resources\ic_local_shipping_48px.png" />
+    <Resource Include="Resources\ic_query_builder_48px.png" />
+    <Resource Include="Resources\library_books.png" />
     <Resource Include="Resources\logo.png" />
+    <Resource Include="Resources\tag.png" />
     <Resource Include="Resources\testIcon.png" />
+    <Resource Include="Resources\Vector-1.png" />
   </ItemGroup>
 
 </Project>

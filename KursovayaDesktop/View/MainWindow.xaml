@@ -56,7 +56,7 @@
             <StackPanel Grid.Column="0" Background="#FFE4E4E4">
                 <Grid  Width="165" Height="20"/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <Image Source="/Resources/home_fill.png" Margin="10, 0"/>
                     <TextBlock Text="Главная" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseLeftButtonDown">
@@ -69,7 +69,7 @@
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <Image Source="/Resources/tag.png" Margin="10, 0"/>
                     <TextBlock Text="Продукция" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseLeftButtonDown">
@@ -81,38 +81,58 @@
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
-                    <TextBlock Text="Рецептуры" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                    <Image Source="/Resources/content_paste.png" Margin="10, 0"/>
+                    <TextBlock Text="Рецептуры" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction
+                                    Command="{Binding RecipesRageCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                    </TextBlock>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
-                    <TextBlock Text="Техкарты" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                    <Image Source="/Resources/library_books.png" Margin="10, 0"/>
+                    <TextBlock Text="Техкарты" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding CardPageCommand}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBlock>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <Image Source="/Resources/ic_account_balance_wallet_48px.png" Margin="10, 0"/>
                     <TextBlock Text="Заказы" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <Image Source="/Resources/ic_local_shipping_48px.png" Margin="10, 0"/>
                     <TextBlock Text="Партии" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <Image Source="/Resources/extruder.png" Margin="10, 0"/>
                     <TextBlock Text="Экструдер" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
+                    <Image Source="/Resources/ic_query_builder_48px.png" Margin="10, 0"/>
                     <TextBlock Text="События" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">
-                    <Image Source="/Resources/logo.png" Margin="10, 0"/>
-                    <TextBlock Text="Отчеты" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                    <Image Source="/Resources/file_blank_fill.png" Margin="10, 0"/>
+                    <TextBlock Text="Отчеты" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding ReportRageCommand}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBlock>
+                    
                 </DockPanel>
             </StackPanel>
             <Frame Grid.Column="1" Content="{Binding SelectedPage}" NavigationUIVisibility="Hidden"/>

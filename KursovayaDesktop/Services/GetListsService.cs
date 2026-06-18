@@ -49,6 +49,12 @@ namespace KursovayaDesktop.Services
             if (list != null) return list;
             return null!;
         }
+        public async Task<List<User>> GetAllUsers()
+        {
+            var list = await client.GetFromJsonAsync<List<User>>("http://localhost:5043/api/Users");
+            if (list != null) return list;
+            return null!;
+        }
         public async Task ArchiveProduct(Product product)
         {
             try
@@ -63,5 +69,48 @@ namespace KursovayaDesktop.Services
                 MessageBox.Show(ex.Message);
             }
         }
+        public async Task<User> GetUser(int id)
+        {
+            var user = await client.GetFromJsonAsync<User>("http://localhost:5043/api/Users/" + id);
+            if(user != null) return user;
+            return null!;
+        }
+        public async Task<UnitsOfMeasure> GetUom(int id)
+        {
+            var uom = await client.GetFromJsonAsync<UnitsOfMeasure>("http://localhost:5043/api/Uom/" + id);
+            if (uom != null) return uom;
+            return null!;
+        }
+        public async Task<List<TechStep>> GetStep()
+        {
+            var list = await client.GetFromJsonAsync<List<TechStep>>("http://localhost:5043/api/TechStep");
+            if (list != null) return list;
+            return null!;
+        }
+        public async Task<List<Equipment>> GetEquipment()
+        {
+            var list = await client.GetFromJsonAsync<List<Equipment>>("http://localhost:5043/api/Equipment");
+            if (list != null) return list;
+            return null!;
+        }
+        public async Task<List<BatchStepExecution>> GetStepExecutions()
+        {
+            var list = await client.GetFromJsonAsync<List<BatchStepExecution>>("http://localhost:5043/api/BatchStepExecution");
+            if (list != null) return list;
+            return null!;
+        }
+        public async Task<List<LabTests>> GetLabTests()
+        {
+            var list = await client.GetFromJsonAsync<List<LabTests>>("http://localhost:5043/api/LabTest");
+            if (list != null) return list;
+            return null!;
+        }
+        public async Task<List<ExtruderEvent>> GetExtruderEvents()
+        {
+            var list = await client.GetFromJsonAsync<List<ExtruderEvent>>("http://localhost:5043/api/ExtruderEvent");
+            if (list != null) return list;
+            return null!;
+        }
+
     }
 }

@@ -47,6 +47,24 @@ namespace KursovayaDesktop.ViewModel
             var page = new ProductionPage();
             OpenPage(page, new ProdictionViewModel());
         }
+        [RelayCommand]
+        public void RecipesRage()
+        {
+            var page = new RecipesPage();
+            OpenPage(page, new RecipeViewModel());
+        }
+        [RelayCommand]
+        public void ReportRage()
+        {
+            var page = new reportRage();
+            OpenPage(page, new ReportViewModel());
+        }
+        [RelayCommand]
+        public void CardPage()
+        {
+            var page = new TechCardPage();
+            OpenPage(page, new CardViewModel());
+        }
         private void OpenPage(Page page, ObservableObject viewModel)
         {
             SelectedPage = page;

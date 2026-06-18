@@ -60,11 +60,6 @@ namespace KursovayaDesktop.ViewModel
         }
         partial void OnSelectedCodeChanged(string value) => ApplyFilter();
         partial void OnSelectedNameChanged(string value) => ApplyFilter();
-        //partial void OnSelectedRowChanged(ProductRow value)
-        //{
-        //    if (value == null) return;
-        //    SelectedRow = null!;
-        //}
         private void ApplyFilter()
         {
             var filtered = _allRows.AsEnumerable();

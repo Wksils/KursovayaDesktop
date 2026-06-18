@@ -1,0 +1,79 @@
+﻿<Window x:Class="KursovayaDesktop.View.Windows.AddEditCardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KursovayaDesktop.View.Windows" 
+        xmlns:sys="clr-namespace:System;assembly=netstandard" xmlns:conv="clr-namespace:KursovayaDesktop.Converters"
+        mc:Ignorable="d"
+        Title="AddEditWindow" Height="250" Width="600">
+    <Window.Resources>
+        <conv:IdToFio x:Key="IdToFio"/>
+        <conv:IdToProductName x:Key="ProductName"/>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Label Content="Продукт" Margin="10 0"/>
+            <ComboBox Background="#FFEDEDED" Margin="10"
+      ItemsSource="{Binding Products, RelativeSource={RelativeSource AncestorType=Window}}"
+      DisplayMemberPath="Name"
+      SelectedValuePath="ProductId"
+      SelectedValue="{Binding ProductId}"/>
+
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Label Content="Версия карты" Margin="10 0"/>
+            <TextBox Margin="10" Text="{Binding Version, UpdateSourceTrigger=PropertyChanged}" Background="#FFEDEDED"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Grid.Row="0">
+            <Label Content="Статус" Margin="10 0"/>
+            <ComboBox Background="#FFEDEDED" Margin="10" SelectedValue="{Binding Status}">
+                <sys:String>draft</sys:String>
+                <sys:String>approved</sys:String>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Grid.Column="0" Grid.Row="1">
+            <Label Content="Кем подтверждена" Margin="10 0"/>
+            <ComboBox Background="#FFEDEDED" Margin="10" x:Name="ApprovedBy" ItemsSource="{Binding Users, RelativeSource={RelativeSource AncestorType=Window}}"
+      DisplayMemberPath="FullName"
+      SelectedValuePath="UserId"
+      SelectedValue="{Binding ApprovedBy}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <Label Content="Когда подтверждена" Margin="10 0"/>
+            <DatePicker Margin="10" Text="{Binding ApprovedAt ,UpdateSourceTrigger=PropertyChanged}" Background="#FFEDEDED"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Grid.Row="1" Grid.RowSpan="2">
+            <Label Content="Заметка" Margin="10 0"/>
+            <TextBox Height="110" Margin="10 0" TextWrapping="Wrap" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" Background="#FFEDEDED"/>
+        </StackPanel>
+        <StackPanel Grid.Column="0" Grid.Row="2">
+            <Label Content="Кто создал" Margin="10 0"/>
+            <ComboBox Background="#FFEDEDED" Margin="10" x:Name="CreatedBy" ItemsSource="{Binding Users, RelativeSource={RelativeSource AncestorType=Window}}"
+      DisplayMemberPath="FullName"
+      SelectedValuePath="UserId"
+      SelectedValue="{Binding CreatedBy}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="2">
+            <Label Content="Когда создана" Margin="10 0"/>
+            <DatePicker Margin="10" Text="{Binding CreatedAt, UpdateSourceTrigger=PropertyChanged}" Background="#FFEDEDED"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
+            <Button Width="100" Height="25" Margin="10" x:Name="btn" Background="#FF7676FF" Foreground="White" Click="btn_Click"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Margin="10 0">
+            <CheckBox x:Name="ch1" Content="Сделать активной" Checked="CheckBox_Checked" Unchecked="CheckBox_Unchecked" IsChecked="{Binding IsActive}"/>
+        </StackPanel>
+    </Grid>
+</Window>

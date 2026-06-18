@@ -10,5 +10,7 @@ namespace KursovayaDesktop.Models
     {
         public string Value { get; set; }
         public bool IsChacked { get; set; }
+        public string? Display { get; set; }
+        public string Label => Display ?? Value;
     }
 }

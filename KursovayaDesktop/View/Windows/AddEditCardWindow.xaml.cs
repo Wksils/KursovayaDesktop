@@ -49,8 +49,6 @@ namespace KursovayaDesktop.View.Windows
             service = new GetListsService();
             Users = Task.Run(() => service.GetAllUsers()).Result;
             Products = Task.Run(() => service.GetProducts()).Result;
-
-
         }
         private async Task Load()
         {

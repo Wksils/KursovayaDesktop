@@ -111,6 +111,11 @@
                 <DockPanel Width="165" Height="20" Margin="0, 5">
                     <Image Source="/Resources/ic_local_shipping_48px.png" Margin="10, 0"/>
                     <TextBlock Text="Партии" FontSize="16" FontWeight="Bold" Foreground="#FF368033" Width="100"/>
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                            <i:InvokeCommandAction Command="{Binding BatchPageCommand}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
                 </DockPanel>
                 <Separator/>
                 <DockPanel Width="165" Height="20" Margin="0, 5">

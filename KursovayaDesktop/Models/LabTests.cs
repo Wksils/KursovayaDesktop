@@ -10,7 +10,8 @@ namespace KursovayaDesktop.Models
     {
         public int TestId { get; set; }
 
-        public int BatchId { get; set; }
+        public int? BatchId { get; set; }
+        public int? MatBatchId { get; set; }
 
         public string TestType { get; set; } = null!;
 
@@ -31,5 +32,8 @@ namespace KursovayaDesktop.Models
         public DateTime? DecisionAt { get; set; }
 
         public DateTime CreatedAt { get; set; }
+        public string Priority { get; set; } = null!;
+        public string? Comment { get; set; }
+        public string? ControlledParameters { get; set; }
     }
 }

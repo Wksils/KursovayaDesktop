@@ -134,7 +134,7 @@ namespace KursovayaDesktop.ViewModel
                 .Select(b => b.BatchId).ToHashSet();
 
             return labTests
-                .Where(t => t.OverallResult == "fail" && batchIds.Contains(t.BatchId))
+                .Where(t => t.OverallResult == "fail" && batchIds.Contains((int)t.BatchId))
                 .Select(t =>
                 {
                     var batch = batches.FirstOrDefault(b => b.BatchId == t.BatchId);

@@ -81,6 +81,12 @@ namespace KursovayaDesktop.Services
             if (uom != null) return uom;
             return null!;
         }
+        public async Task<List<UnitsOfMeasure>> GetUom()
+        {
+            var uom = await client.GetFromJsonAsync<List<UnitsOfMeasure>>("http://localhost:5043/api/Uom" );
+            if (uom != null) return uom;
+            return null!;
+        }
         public async Task<List<TechStep>> GetStep()
         {
             var list = await client.GetFromJsonAsync<List<TechStep>>("http://localhost:5043/api/TechStep");
@@ -111,6 +117,17 @@ namespace KursovayaDesktop.Services
             if (list != null) return list;
             return null!;
         }
-
+        public async Task<List<RawMaterial>> GetRawMaterials()
+        {
+            var list = await client.GetFromJsonAsync<List<RawMaterial>>("http://localhost:5043/api/RawMaterial");
+            if (list != null) return list;
+            return null!;
+        }
+        public async Task<List<MaterialBatch>> GetMaterialBatches()
+        {
+            var list = await client.GetFromJsonAsync<List<MaterialBatch>>("http://localhost:5043/api/MaterialBatch");
+            if (list != null) return list;
+            return null!;
+        }
     }
 }

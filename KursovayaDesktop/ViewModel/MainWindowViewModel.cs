@@ -60,6 +60,12 @@ namespace KursovayaDesktop.ViewModel
             OpenPage(page, new ReportViewModel());
         }
         [RelayCommand]
+        public void BatchPage()
+        {
+            var page = new BatchPage(); 
+            OpenPage(page, new BatchViewModel());
+        }
+        [RelayCommand]
         public void CardPage()
         {
             var page = new TechCardPage();

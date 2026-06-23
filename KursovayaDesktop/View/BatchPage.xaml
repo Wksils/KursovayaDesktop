@@ -1,0 +1,200 @@
+﻿<Page x:Class="KursovayaDesktop.View.BatchPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:KursovayaDesktop.View" 
+      xmlns:conv="clr-namespace:KursovayaDesktop.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="BatchPage">
+    <Page.Resources>
+        <conv:IdToMaterialName x:Key="MaterialName"/>
+        <conv:IdToUomName x:Key="UomName"/>
+        <conv:StringToBrush x:Key="Brush"/>
+        <conv:BatchIdToLastTestConverter x:Key="LastDate"/>
+    </Page.Resources>
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="3*"/>
+        </Grid.RowDefinitions>
+        <Popup  IsOpen="{Binding IsFilterOpen, Mode=TwoWay}"
+                PlacementTarget="{Binding ElementName=productionList}"
+                Placement="Center" StaysOpen="False">
+            <Border Background="White" BorderBrush="#CCCCCC" BorderThickness="1" Padding="15">
+                <StackPanel Width="200">
+                    <TextBlock Text="Статус" FontWeight="Bold" Margin="0 0 0 5"/>
+                    <ItemsControl ItemsSource="{Binding StatusFilters}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Margin="0 3" Content="{Binding Value}" 
+                                  IsChecked="{Binding IsChacked, Mode=TwoWay}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Категория" FontWeight="Bold" Margin="0 10 0 5"/>
+                    <ItemsControl ItemsSource="{Binding CategoryFilters}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Margin="0 3" Content="{Binding Value}" 
+                                  IsChecked="{Binding IsChacked, Mode=TwoWay}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Content="Применить" Margin="0 10 0 0" Background="#FF7676FF" Foreground="White" Command="{Binding ApplyFilterOptionsCommand}"/>
+                </StackPanel>
+            </Border>
+        </Popup>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button Width="30" Height="30" Content="+" FontSize="16" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" 
+                Background="Transparent" Foreground="Blue" Command="{Binding AddCommand}"/>
+            <DockPanel Grid.Column="1">
+                <ComboBox Width="180" Height="30" IsEditable="True" FontSize="14"
+                          ItemsSource="{Binding CodeList}"
+                          SelectedItem="{Binding SelectedCode, Mode=TwoWay}" Text="{Binding SelectedCode, Mode=TwoWay}"/>
+                <ComboBox Width="180" Height="30" DockPanel.Dock="Right" IsEditable="True" FontSize="14"
+                          ItemsSource="{Binding MaterialList}"
+                          DisplayMemberPath="Name"
+                          SelectedValuePath="MaterialId"
+                          SelectedValue="{Binding SelectedMaterialId, Mode=TwoWay}"/>
+            </DockPanel>
+            <Button Grid.Column="2" Height="30" Width="30"  Background="Transparent" Command="{Binding ToggleFilterCommand}">
+                <Image Source="/Resources/filter.png"/>
+            </Button>
+        </Grid>
+        <ListView x:Name="productionList" Grid.Row="1" Margin="10" ItemsSource="{Binding BatchRows}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Статус" Width="50">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <Ellipse Fill="{Binding Status, Converter={StaticResource Brush}}" Width="10" Height="10"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="50">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="№" Height="20" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding BatchNumber}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="100">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="материал" Height="25" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding MaterialId, Converter={StaticResource MaterialName}}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="150">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="поставщик" Height="25" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Supplier}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="100">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="дата" Height="25" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ReceivedAt}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="100">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="колличество" Height="25" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Quantity}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="50">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="ед.измерения" Height="25" HorizontalAlignment="Center" FontSize="14" TextWrapping="Wrap"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding UomId, Converter={StaticResource UomName}}"  HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="100">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="лаб. статус" Height="25" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Status}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="последние испытание" Width="100" >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding BatchId, Converter={StaticResource LastDate}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="120">
+                            <GridViewColumn.Header>
+                                <Grid>
+                                    <TextBlock Text="действия" Height="25" HorizontalAlignment="Center" FontSize="14"/>
+                                </Grid>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Width="30" Height="30"  Background="Transparent" Content="+" FontSize="16" VerticalAlignment="Center" Command="{Binding DataContext.OpenTestCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+            CommandParameter="{Binding}"/>
+                                        <Button Width="30" Height="30"  Background="Transparent" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}">
+                                            <Image Source="/Resources/edit.png"/>
+                                        </Button>
+                                    <Button Width="30" Height="30"  Background="Transparent" Command="{Binding DataContext.OpenCardCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+            CommandParameter="{Binding}">
+                                        <Image Source="/Resources/Vector-1.png"/>
+                                    </Button>
+                                </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+</Page>

@@ -14,9 +14,10 @@ namespace KursovayaDesktop.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
+            if (value == null) return "—";
             int id = (int)value;
             User user = getUserById(id);
-            return user.FullName;
+            return user?.FullName ?? "—";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
